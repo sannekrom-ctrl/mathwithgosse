@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Metric Converter - Math with Gosse</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <h1>Metric Converter</h1>
+        
+        <form method="POST">
+            <input type="number" step="any" name="value" placeholder="Enter value" required>
+            
+            <select name="unit">
+                <option value="km_to_m">Kilometers to Meters</option>
+                <option value="m_to_cm">Meters to Centimeters</option>
+                <option value="cm_to_mm">Centimeters to Millimeters</option>
+            </select>
+            
+            <button type="submit">Convert</button>
+        </form>
+
+        {% if result %}
+            <div class="result-box">
+                <h3>Converted Value:</h3>
+                <p>{{ result }}</p>
+            </div>
+        {% endif %}
+
+        <br>
+        <a href="/">Back to Home</a>
+    </div>
+</body>
+</html>

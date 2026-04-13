@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quadratic Formula - Math with Gosse</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <h1>Quadratic Solver</h1>
+        <p>Enter coefficients for: ax&sup2; + bx + c = 0</p>
+        
+        <form method="POST">
+            <input type="number" step="any" name="a" placeholder="Enter a" required>
+            <input type="number" step="any" name="b" placeholder="Enter b" required>
+            <input type="number" step="any" name="c" placeholder="Enter c" required>
+            <button type="submit">Solve for x</button>
+        </form>
+
+        {% if result %}
+            <div class="result-box">
+                <h3>Result:</h3>
+                <p>{{ result }}</p>
+            </div>
+        {% endif %}
+
+        <br>
+        <a href="/">Back to Home</a>
+    </div>
+</body>
+</html>
